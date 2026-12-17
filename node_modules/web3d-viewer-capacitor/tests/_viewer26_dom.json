@@ -1,0 +1,934 @@
+{
+  "url": "http://localhost:8080/viewer26/index.html?content=http://localhost:8000/static-models/%E6%AF%9B%E7%BB%92%E6%A0%87%E5%BF%97/furry-logo-pedestal.spz",
+  "interesting": [
+    {
+      "tag": "HTML",
+      "class": "",
+      "id": "",
+      "text": "SuperSplat Viewer26 (Mobile)\n        \n        \n        \n    ",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+      }
+    },
+    {
+      "tag": "HEAD",
+      "class": "",
+      "id": "",
+      "text": "SuperSplat Viewer26 (Mobile)\n        \n        \n        \n    ",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "STYLE",
+      "class": "",
+      "id": "",
+      "text": ":root {\n                --safe-t: env(safe-area-inset-top, 0",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BODY",
+      "class": "collapsed",
+      "id": "",
+      "text": "‹ 模型库\n\n        \n            Viewer26\n            FORMAT\n    ",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "m-badges",
+      "id": "mBadges",
+      "text": "Viewer26\n            FORMAT",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 226,
+        "y": 14,
+        "w": 150,
+        "h": 27
+      }
+    },
+    {
+      "tag": "SPAN",
+      "class": "fmt",
+      "id": "mFmt",
+      "text": "FORMAT",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 306,
+        "y": 14,
+        "w": 70,
+        "h": 27
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "class": "m-snap",
+      "id": "mSnap",
+      "text": "快照",
+      "role": "",
+      "aria": "快照",
+      "rect": {
+        "x": 301,
+        "y": 784,
+        "w": 75,
+        "h": 38
+      }
+    },
+    {
+      "tag": "SPAN",
+      "class": "",
+      "id": "",
+      "text": "快照",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 337,
+        "y": 795,
+        "w": 24,
+        "h": 16
+      }
+    },
+    {
+      "tag": "SCRIPT",
+      "class": "",
+      "id": "",
+      "text": "/**\n         * ★ viewer26 手机端桥接壳（2026-08-12）\n         * 监听官方",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular pcui-container",
+      "id": "app-container",
+      "text": "SUPERSPLAT v2.32.3PT场景管理器变换位置旋转缩放设置语言自动自动EnglishDeutschEs",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular pcui-container",
+      "id": "editor-container",
+      "text": "SUPERSPLAT v2.32.3PT场景管理器变换位置旋转缩放设置语言自动自动EnglishDeutschEs",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular pcui-container",
+      "id": "main-container",
+      "text": "SUPERSPLAT v2.32.3PT场景管理器变换位置旋转缩放设置语言自动自动EnglishDeutschEs",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular pcui-container",
+      "id": "canvas-container",
+      "text": "SUPERSPLAT v2.32.3PT场景管理器变换位置旋转缩放设置语言自动自动EnglishDeutschEs",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 811
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular panel pcui-hidden pcui-container",
+      "id": "settings-panel",
+      "text": "设置语言自动自动EnglishDeutschEspañolFrançais日本語한국어Português (Brasi",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular panel-header pcui-container",
+      "id": "",
+      "text": "设置",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "SPAN",
+      "class": "pcui-element font-regular panel-header-label pcui-label",
+      "id": "",
+      "text": "设置",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular settings-panel-row pcui-container",
+      "id": "",
+      "text": "中心大小",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "SPAN",
+      "class": "pcui-element font-regular settings-panel-row-label pcui-label",
+      "id": "",
+      "text": "中心大小",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular settings-panel-row pcui-container",
+      "id": "",
+      "text": "颜色中心",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "SPAN",
+      "class": "pcui-element font-regular settings-panel-row-label pcui-label",
+      "id": "",
+      "text": "颜色中心",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular settings-panel-row pcui-container",
+      "id": "",
+      "text": "恢复默认设置",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "class": "pcui-element font-regular settings-panel-row-button pcui-button",
+      "id": "",
+      "text": "恢复默认设置",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular centers-mode pcui-container",
+      "id": "mode-toggle",
+      "text": "中心模式环模式",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 135,
+        "y": 0,
+        "w": 136,
+        "h": 28
+      }
+    },
+    {
+      "tag": "SPAN",
+      "class": "pcui-element font-regular pcui-label",
+      "id": "centers-text",
+      "text": "中心模式",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 185,
+        "y": 6,
+        "w": 48,
+        "h": 16
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular pcui-container",
+      "id": "menu",
+      "text": "文件编辑选择渲染帮助   新建打开打开最近〉保存另存为...导入...导出〉   发布...PLY (.ply)SOG ",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular pcui-container",
+      "id": "menu-bar",
+      "text": "文件编辑选择渲染帮助",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 24,
+        "y": 24,
+        "w": 36,
+        "h": 36
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular pcui-container",
+      "id": "menu-bar-options",
+      "text": "文件编辑选择渲染帮助",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 24,
+        "y": 24,
+        "w": 36,
+        "h": 36
+      }
+    },
+    {
+      "tag": "SPAN",
+      "class": "pcui-element font-regular menu-option pcui-label",
+      "id": "",
+      "text": "帮助",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular pcui-hidden pcui-container pcui-flex",
+      "id": "data-panel",
+      "text": "仅可见的高斯点对数缩放全部属性Splat:选择:",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular pcui-container",
+      "id": "data-controls-container",
+      "text": "仅可见的高斯点对数缩放全部属性",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular pcui-container",
+      "id": "data-controls",
+      "text": "仅可见的高斯点对数缩放全部属性",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular data-panel-toggle-row pcui-container pcui-flex",
+      "id": "",
+      "text": "仅可见的高斯点",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "SPAN",
+      "class": "pcui-element font-regular data-panel-toggle-label pcui-label",
+      "id": "",
+      "text": "仅可见的高斯点",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular pcui-container",
+      "id": "status-bar",
+      "text": "时间线高斯点数据高斯点0已选择0已锁定0已删除0",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 811,
+        "w": 398,
+        "h": 33
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "class": "pcui-element font-regular status-bar-toggle pcui-button",
+      "id": "",
+      "text": "时间线",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 10,
+        "y": 812,
+        "w": 43,
+        "h": 32
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "class": "pcui-element font-regular status-bar-toggle pcui-button",
+      "id": "",
+      "text": "高斯点数据",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 65,
+        "y": 812,
+        "w": 61,
+        "h": 32
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular status-bar-stats pcui-container",
+      "id": "",
+      "text": "高斯点0已选择0已锁定0已删除0",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 132,
+        "y": 812,
+        "w": 262,
+        "h": 32
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular status-bar-stat pcui-container",
+      "id": "",
+      "text": "高斯点0",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 132,
+        "y": 815,
+        "w": 63,
+        "h": 27
+      }
+    },
+    {
+      "tag": "SPAN",
+      "class": "pcui-element font-regular status-bar-stat-label pcui-label",
+      "id": "",
+      "text": "高斯点",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 146,
+        "y": 821,
+        "w": 21,
+        "h": 15
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular status-bar-stat pcui-container",
+      "id": "",
+      "text": "已选择0",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 196,
+        "y": 815,
+        "w": 63,
+        "h": 27
+      }
+    },
+    {
+      "tag": "SPAN",
+      "class": "pcui-element font-regular status-bar-stat-label pcui-label",
+      "id": "",
+      "text": "已选择",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 210,
+        "y": 821,
+        "w": 21,
+        "h": 15
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular status-bar-stat pcui-container",
+      "id": "",
+      "text": "已锁定0",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 259,
+        "y": 815,
+        "w": 63,
+        "h": 27
+      }
+    },
+    {
+      "tag": "SPAN",
+      "class": "pcui-element font-regular status-bar-stat-label pcui-label",
+      "id": "",
+      "text": "已锁定",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 273,
+        "y": 821,
+        "w": 21,
+        "h": 15
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular status-bar-stat pcui-container",
+      "id": "",
+      "text": "已删除0",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 323,
+        "y": 815,
+        "w": 63,
+        "h": 27
+      }
+    },
+    {
+      "tag": "SPAN",
+      "class": "pcui-element font-regular status-bar-stat-label pcui-label",
+      "id": "",
+      "text": "已删除",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 337,
+        "y": 821,
+        "w": 21,
+        "h": 15
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular pcui-container",
+      "id": "top-container",
+      "text": "确定取消是否导出导出类型HTMLHTMLZIP 包动画循环模式重复无重复乒乓背景颜色视野角压缩 PLYSH 带Itera",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular settings-dialog blocks-shortcuts pcui-hidden pcui-container",
+      "id": "publish-settings-dialog",
+      "text": "发布设置发布到标题描述覆盖模型覆盖动画背景颜色视野角动画循环模式重复无重复乒乓生成 LOD取消发布",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular pcui-container",
+      "id": "dialog",
+      "text": "发布设置发布到标题描述覆盖模型覆盖动画背景颜色视野角动画循环模式重复无重复乒乓生成 LOD取消发布",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular pcui-container",
+      "id": "header",
+      "text": "发布设置",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "SPAN",
+      "class": "pcui-element font-regular pcui-label",
+      "id": "text",
+      "text": "发布设置",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular settings-dialog blocks-shortcuts pcui-hidden pcui-container",
+      "id": "image-settings-dialog",
+      "text": "图像设置投影标准标准360° 等距柱状预设当前当前HDQHD4K自定义分辨率格式PNGPNGJPEGWebP质量透明背景",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular pcui-container",
+      "id": "dialog",
+      "text": "图像设置投影标准标准360° 等距柱状预设当前当前HDQHD4K自定义分辨率格式PNGPNGJPEGWebP质量透明背景",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular pcui-container",
+      "id": "header",
+      "text": "图像设置",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "SPAN",
+      "class": "pcui-element font-regular pcui-label",
+      "id": "text",
+      "text": "图像设置",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular settings-dialog blocks-shortcuts pcui-hidden pcui-container",
+      "id": "video-settings-dialog",
+      "text": "视频设置投影标准标准360° 等距柱状分辨率1920x1080960x5401280x7201920x10802560x",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular pcui-container",
+      "id": "dialog",
+      "text": "视频设置投影标准标准360° 等距柱状分辨率1920x1080960x5401280x7201920x10802560x",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular pcui-container",
+      "id": "header",
+      "text": "视频设置",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "SPAN",
+      "class": "pcui-element font-regular pcui-label",
+      "id": "text",
+      "text": "视频设置",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular blocks-shortcuts pcui-hidden pcui-container",
+      "id": "shortcuts-popup",
+      "text": "键盘快捷键导航Shift + F重置相机F聚焦当前选择V切换飞行/环绕模式相机（飞行模式）W / A / S / D前进",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular pcui-container",
+      "id": "dialog",
+      "text": "键盘快捷键导航Shift + F重置相机F聚焦当前选择V切换飞行/环绕模式相机（飞行模式）W / A / S / D前进",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular pcui-container",
+      "id": "content",
+      "text": "导航Shift + F重置相机F聚焦当前选择V切换飞行/环绕模式相机（飞行模式）W / A / S / D前进/左移/后",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular shortcut-entry pcui-container",
+      "id": "",
+      "text": "Shift + C切换 Gizmo 坐标空间",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "SPAN",
+      "class": "pcui-element font-regular shortcut-action pcui-label",
+      "id": "",
+      "text": "切换 Gizmo 坐标空间",
+      "role": "",
+      "aria": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    }
+  ],
+  "body_children": [
+    {
+      "tag": "SCRIPT",
+      "class": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "class": "m-back",
+      "id": "mBack"
+    },
+    {
+      "tag": "DIV",
+      "class": "m-badges",
+      "id": "mBadges"
+    },
+    {
+      "tag": "DIV",
+      "class": "m-progress",
+      "id": "mProgress"
+    },
+    {
+      "tag": "BUTTON",
+      "class": "m-snap",
+      "id": "mSnap"
+    },
+    {
+      "tag": "DIV",
+      "class": "m-toast",
+      "id": "mToast"
+    },
+    {
+      "tag": "DIV",
+      "class": "m-error",
+      "id": "mError"
+    },
+    {
+      "tag": "SCRIPT",
+      "class": "",
+      "id": ""
+    },
+    {
+      "tag": "DIV",
+      "class": "pcui-element font-regular pcui-container",
+      "id": "app-container"
+    }
+  ]
+}

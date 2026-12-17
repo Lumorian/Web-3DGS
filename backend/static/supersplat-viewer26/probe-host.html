@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>pick-probe-host</title>
+<style>html,body{margin:0;height:100%;background:#111}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}</style>
+</head>
+<body>
+<iframe id="v26"></iframe>
+<script>
+window.__rec = { ready: false, results: [], errors: [], cams: 0, lastModelWorld: null, lastCamPos: null, lastView: null, lastProj: null };
+window.addEventListener('message', (e) => {
+  const d = e.data;
+  if (!d || typeof d !== 'object') return;
+  if (d.type === 'viewer:ready') window.__rec.ready = true;
+  if (d.type === 'viewer:progress') { window.__rec.lastProgress = d.progress ?? d; window.__rec.lastProgressAt = Date.now(); }
+  if (d.type === 'pick:result') window.__rec.results.push({ position: d.position, normal: d.normal, diag: d.diag });
+  if (d.type === 'pick:error') window.__rec.errors.push(d.message || 'pick error');
+  if (d.type === 'camera:state') {
+    window.__rec.cams++;
+    if (d.modelWorld) window.__rec.lastModelWorld = d.modelWorld;
+    if (d.camPos) window.__rec.lastCamPos = d.camPos;
+    if (d.view) window.__rec.lastView = d.view;
+    if (d.proj) window.__rec.lastProj = d.proj;
+    if (d.pose) window.__rec.lastPose = d.pose;
+  }
+});
+</script>
+<script>
+window.__rec = window.__rec || {};
+function boot(src) {
+  document.getElementById('v26').src = src;
+}
+window.__boot = boot;
+</script>
+</body>
+</html>

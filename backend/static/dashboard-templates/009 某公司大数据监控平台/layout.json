@@ -1,0 +1,22 @@
+{
+  "blocks": [
+    { "id": "hdr", "type": "header", "x": 0, "y": 0, "w": 1920, "h": 92, "title": "某公司大数据监控平台" },
+
+    { "id": "num-sales", "type": "number", "x": 24, "y": 112, "w": 440, "h": 122, "title": "营收总额", "value": "86.5", "unit": "亿元" },
+    { "id": "num-users", "type": "number", "x": 488, "y": 112, "w": 440, "h": 122, "title": "活跃用户", "value": "1,286", "unit": "万" },
+    { "id": "num-orders", "type": "number", "x": 952, "y": 112, "w": 440, "h": 122, "title": "订单总数", "value": "3,452", "unit": "万" },
+    { "id": "num-rate", "type": "number", "x": 1416, "y": 112, "w": 440, "h": 122, "title": "转化率", "value": "12.8", "unit": "%" },
+
+    { "id": "left-sales", "type": "chart", "chartType": "line", "x": 24, "y": 252, "w": 464, "h": 300, "title": "实时销售趋势" },
+    { "id": "left-region", "type": "list", "x": 24, "y": 572, "w": 464, "h": 300, "title": "区域销售分布", "lines": ["华东大区", "华南大区", "华北大区", "西南大区", "华中大区", "东北大区"] },
+    { "id": "left-stock", "type": "chart", "chartType": "bar", "x": 24, "y": 892, "w": 464, "h": 164, "title": "库存预警" },
+
+    { "id": "center-structure", "type": "chart", "chartType": "pie", "x": 512, "y": 252, "w": 860, "h": 300, "title": "业务结构占比" },
+    { "id": "center-monthly", "type": "chart", "chartType": "line", "x": 512, "y": 572, "w": 860, "h": 300, "title": "月度营收趋势" },
+    { "id": "center-channel", "type": "chart", "chartType": "pie", "x": 512, "y": 892, "w": 860, "h": 164, "title": "渠道流量来源" },
+
+    { "id": "right-top", "type": "list", "x": 1396, "y": 252, "w": 500, "h": 300, "title": "产品 TOP 榜", "lines": ["云平台", "数据中台", "智能客服", "SaaS 套件", "API 网关", "边缘计算"] },
+    { "id": "right-profile", "type": "chart", "chartType": "radar", "x": 1396, "y": 572, "w": 500, "h": 300, "title": "用户画像" },
+    { "id": "right-alarm", "type": "chart", "chartType": "gauge", "x": 1396, "y": 892, "w": 500, "h": 164, "title": "实时告警" }
+  ]
+}

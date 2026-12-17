@@ -1,0 +1,598 @@
+/* ============================================
+   画廊页面 - V3 组件 + 后端数据
+   ============================================ */
+
+.gallery-page {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+  color: white;
+  position: relative;
+}
+
+/* ============================================
+   左侧导航栏（Upload 页面风格）
+   ============================================ */
+.gallery-sidebar {
+  width: 88px;
+  height: 100%;
+  background: rgba(15, 15, 35, 0.9);
+  border-right: 1px solid rgba(102, 126, 234, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+  z-index: 100;
+  backdrop-filter: blur(20px);
+  flex-shrink: 0;
+  overflow-y: hidden;
+}
+
+.gallery-sidebar-logo {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 0 12px rgba(102, 126, 234, 0.5));
+}
+
+.gallery-sidebar-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0 0 8px;
+  text-align: center;
+}
+
+.gallery-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 0 6px;
+}
+
+.gallery-nav-btn {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 7px 4px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 11px;
+  position: relative;
+}
+
+.gallery-nav-btn:hover {
+  background: rgba(102, 126, 234, 0.2);
+  color: white;
+}
+
+.gallery-nav-btn.active {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.4) 0%, rgba(118, 75, 162, 0.4) 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.gallery-nav-btn.active::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 70%;
+  background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+  border-radius: 0 4px 4px 0;
+}
+
+.gallery-nav-icon { font-size: 20px; line-height: 1; }
+
+.gallery-nav-label {
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  flex: none;
+}
+
+.gallery-nav-count {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  background: rgba(102, 126, 234, 0.6);
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-nav-btn.active .gallery-nav-count {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ============================================
+   主内容区
+   ============================================ */
+.gallery-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ============================================
+   加载/错误/空状态
+   ============================================ */
+.gallery-loading,
+.gallery-error,
+.gallery-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.gallery-loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(102, 126, 234, 0.2);
+  border-top-color: #667eea;
+  border-radius: 50%;
+  animation: gallery-spin 0.8s linear infinite;
+}
+
+@keyframes gallery-spin {
+  to { transform: rotate(360deg); }
+}
+
+.gallery-error button,
+.gallery-empty button {
+  padding: 8px 20px;
+  background: rgba(102, 126, 234, 0.3);
+  border: 1px solid rgba(102, 126, 234, 0.4);
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 13px;
+}
+
+.gallery-error button:hover,
+.gallery-empty button:hover {
+  background: rgba(102, 126, 234, 0.5);
+}
+
+/* ============================================
+   3D卡片网格容器 + 悬浮翻页按钮
+   ============================================ */
+.gallery-grid-container {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* 两侧悬浮翻页按钮 */
+.gallery-nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 15, 35, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 22px;
+  font-weight: 300;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gallery-nav-arrow.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.gallery-nav-arrow:hover {
+  background: rgba(102, 126, 234, 0.35);
+  border-color: rgba(102, 126, 234, 0.5);
+  color: white;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 6px 24px rgba(102, 126, 234, 0.25);
+}
+
+.gallery-nav-arrow:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.gallery-nav-arrow:disabled {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.gallery-nav-prev {
+  left: 16px;
+}
+
+.gallery-nav-next {
+  right: 16px;
+}
+
+/* 3D 卡片网格 - 使用 CSS 变量支持动态布局 */
+.gallery-grid {
+  flex: 1;
+  display: grid;
+  /* 使用 CSS 变量，支持动态配置 */
+  grid-template-columns: repeat(var(--gallery-columns, 3), 1fr);
+  grid-template-rows: repeat(var(--gallery-rows, 2), 1fr);
+  gap: var(--gallery-gap, 12px);
+  padding: calc(var(--gallery-padding, 12px)) calc(var(--gallery-padding, 12px) + 48px);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+/* 小屏幕 (900-1200px): 响应式适配 */
+@media (max-width: 1200px) {
+  .gallery-grid {
+    /* 使用响应式配置变量 */
+    grid-template-columns: repeat(var(--gallery-columns-md, 2), 1fr);
+    grid-template-rows: repeat(var(--gallery-rows-md, 3), 1fr);
+  }
+}
+
+/* 超小屏幕 (<900px): 侧边栏缩小，1 列网格 */
+@media (max-width: 900px) {
+  .gallery-sidebar {
+    width: 80px;
+  }
+
+  .gallery-sidebar-logo {
+    width: 44px;
+    height: 44px;
+    font-size: 26px;
+  }
+
+  .gallery-sidebar-title {
+    font-size: 0.85rem;
+  }
+
+  .gallery-nav-btn {
+    padding: 10px 6px;
+  }
+
+  .gallery-nav-label {
+    display: none;
+  }
+
+  .gallery-nav-icon {
+    font-size: 24px;
+  }
+
+  .gallery-nav-count {
+    min-width: 16px;
+    height: 16px;
+    font-size: 9px;
+  }
+
+  .gallery-grid {
+    /* 使用响应式配置变量 */
+    grid-template-columns: repeat(var(--gallery-columns-sm, 1), 1fr);
+    grid-template-rows: repeat(var(--gallery-rows-sm, 6), 1fr);
+    padding: 12px 50px;
+  }
+  .gallery-nav-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+  .gallery-nav-prev { left: 8px; }
+  .gallery-nav-next { right: 8px; }
+
+}
+
+.gallery-card-wrapper {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  min-height: 0;
+}
+
+.gallery-card-wrapper:hover {
+  border-color: rgba(102, 126, 234, 0.3);
+  box-shadow: 0 4px 20px rgba(102, 126, 234, 0.15);
+  transform: translateY(-2px);
+}
+
+.gallery-card-3d {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+}
+
+.gallery-card-3d .universal-gaussian-card-v3 {
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== 内嵌详情按钮（覆盖在3D画布底部，与V3测试界面一致） ===== */
+.gallery-card-detail-btn {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px 12px 10px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+  border: none;
+  color: #667eea;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: all 0.3s ease;
+  z-index: 5;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gallery-card-wrapper:hover .gallery-card-detail-btn {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.gallery-card-detail-btn:hover {
+  color: #8b9cf7;
+  background: linear-gradient(transparent, rgba(102, 126, 234, 0.4));
+}
+
+/* ============================================
+   底部页码
+   ============================================ */
+.gallery-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 20px;
+  flex-shrink: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.gallery-page-numbers {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.gallery-page-btn {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-page-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.gallery-page-btn.active {
+  background: rgba(102, 126, 234, 0.25);
+  color: white;
+  font-weight: 600;
+}
+
+.gallery-page-btn:disabled {
+  opacity: 0.15;
+  cursor: not-allowed;
+}
+
+.gallery-page-btn-icon {
+  font-size: 14px;
+  letter-spacing: 0;
+}
+
+.gallery-page-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 30px;
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 13px;
+  user-select: none;
+}
+
+/* ============================================
+   详情弹框
+   ============================================ */
+.gallery-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(6px);
+}
+
+.gallery-modal-content {
+  width: 85vw;
+  max-width: 1000px;
+  height: 85vh;
+  background: #1a1a2e;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+
+.gallery-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 20;
+  transition: all 0.2s;
+}
+
+.gallery-modal-close:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: rotate(90deg);
+}
+
+.gallery-modal-header {
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+
+.gallery-modal-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+}
+
+.gallery-modal-tag {
+  font-size: 12px;
+  padding: 3px 10px;
+  background: rgba(102, 126, 234, 0.2);
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.gallery-modal-viewer {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+}
+
+.gallery-modal-viewer .universal-gaussian-card-v3 {
+  width: 100%;
+  height: 100%;
+}
+
+.gallery-modal-footer {
+  padding: 12px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+
+.gallery-modal-desc {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.5;
+}
+
+.gallery-modal-meta {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.gallery-modal-hint {
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* 截图按钮 - 覆盖 V3 默认样式 */
+.gallery-modal-viewer .screenshot-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 30;
+  padding: 5px 10px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 11px;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: all 0.2s;
+  line-height: 1;
+  pointer-events: auto;
+}
+
+.gallery-modal-viewer .screenshot-btn:hover {
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.25);
+}

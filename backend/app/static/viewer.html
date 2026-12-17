@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>3D Viewer</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a1a;overflow:hidden;touch-action:none;font-family:-apple-system,sans-serif}
+canvas{display:block;width:100vw;height:100vh}
+#load{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,5,20,.96);transition:opacity .5s;color:#fff}
+#load.hide{opacity:0;pointer-events:none}
+.spinner{width:44px;height:44px;border:3px solid rgba(108,92,231,.3);border-top-color:#6c5ce7;border-radius:50%;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+#lt{font-size:16px;font-weight:600;margin:16px 0 6px}
+#ld{font-size:12px;color:#6a6a8a}
+#lb{width:200px;height:3px;background:#1a1a35;border-radius:2px;margin-top:12px;overflow:hidden}
+#lf{height:100%;width:0%;background:linear-gradient(90deg,#6c5ce7,#a29bfe);transition:width .3s}
+#info{position:fixed;bottom:12px;left:12px;color:#6c5ce7;font:12px sans-serif;opacity:.6}
+</style>
+</head>
+<body>
+<div id="load"><div class="spinner"></div><div id="lt">加载 3D 模型中...</div><div id="ld"></div><div id="lb"><div id="lf"></div></div></div>
+<canvas id="c"></canvas>
+<div id="info">拖拽旋转 · 双指缩放</div>
+
+<script>
+(function(){
+var c=document.getElementById('c'),gl;
+function resize(){
+var dpr=window.devicePixelRatio||1;
+c.width=window.innerWidth*dpr;c.height=window.innerHeight*dpr;
+if(gl)gl.viewport(0,0,c.width,c.height);
+}
+window.addEventListener('resize',resize);
+resize();
+
+gl=c.getContext('webgl')||c.getContext('experimental-webgl');
+if(!gl){document.getElementById('ld').textContent='WebGL 不支持';return}
+
+// 着色器
+function cs(t,s){var sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);return sh}
+var prog=gl.createProgram();
+gl.attachShader(prog,cs(gl.VERTEX_SHADER,
+'attribute vec3 p;attribute vec3 c;varying vec3 vc;uniform mat4 m;void main(){vc=c;gl_Position=m*vec4(p,1);gl_PointSize=max(1.0,300.0/gl_Position.w);}'));
+gl.attachShader(prog,cs(gl.FRAGMENT_SHADER,
+'precision mediump float;varying vec3 vc;void main(){float d=1.0-length(gl_PointCoord-0.5)*2.0;if(d<0.0)discard;gl_FragColor=vec4(vc,1.0-smoothstep(0.5,1.0,d)*0.3);}'));
+gl.linkProgram(prog);gl.useProgram(prog);
+
+var pa=gl.getAttribLocation(prog,'p'),ca=gl.getAttribLocation(prog,'c'),mu=gl.getUniformLocation(prog,'m');
+
+// 从预览API获取数据
+var params=new URLSearchParams(location.search);
+var modelId=params.get('id');
+var apiHost=params.get('host')||'';
+var format=params.get('type')||'ply';
+
+var lt=document.getElementById('lt'),ld=document.getElementById('ld'),lf=document.getElementById('lf');
+var loadEl=document.getElementById('load');
+var loading=true;
+
+if(!modelId){
+lt.textContent='缺少模型ID';loading=false;
+setTimeout(function(){loadEl.classList.add('hide')},1500);
+}else{
+lt.textContent='下载预览数据...';
+fetch(apiHost+'/api/v1/models/'+modelId+'/preview').then(function(r){return r.json()}).then(function(data){
+if(data.ok && data.vertices.length>0){
+ld.textContent=data.count+' 个预览点 (原始 '+data.total+' 个)';
+setupModel(data.vertices,data.colors,data.count);
+}else{
+lt.textContent='该格式暂不支持预览';ld.textContent=format.toUpperCase()+' 需要专业渲染器';
+loading=false;
+setTimeout(function(){loadEl.classList.add('hide')},2000);
+}
+}).catch(function(err){
+lt.textContent='网络错误';ld.textContent=err.message;
+loading=false;
+});
+}
+
+var rotY=0,rotX=0,autoRotate=true;
+var lx=0,ly=0,drag=false;
+var count=0,pBuf=null,cBuf=null;
+
+c.addEventListener('touchstart',function(e){autoRotate=false;drag=true;lx=e.touches[0].clientX;ly=e.touches[0].clientY;});
+c.addEventListener('touchmove',function(e){
+if(!drag)return;
+rotY+=(e.touches[0].clientX-lx)*0.008;
+rotX+=(e.touches[0].clientY-ly)*0.008;
+lx=e.touches[0].clientX;ly=e.touches[0].clientY;
+});
+c.addEventListener('touchend',function(){drag=false;autoRotate=true;});
+
+function setupModel(verts,cols,n){
+count=n;
+
+// 计算居中
+var cx=0,cy=0,cz=0,minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity,minZ=Infinity,maxZ=-Infinity;
+for(var i=0;i<n;i++){
+var x=verts[i*3],y=verts[i*3+1],z=verts[i*3+2];
+cx+=x;cy+=y;cz+=z;
+if(x<minX)minX=x;if(x>maxX)maxX=x;
+if(y<minY)minY=y;if(y>maxY)maxY=y;
+if(z<minZ)minZ=z;if(z>maxZ)maxZ=z;
+}
+cx/=n;cy/=n;cz/=n;
+var maxR=Math.max(maxX-minX,maxY-minY,maxZ-minZ)/2;
+if(maxR<0.001)maxR=1;
+
+// 居中顶点数据（必须在 buffer 上传之前完成）
+for(var i=0;i<n;i++){
+verts[i*3]-=cx;verts[i*3+1]-=cy;verts[i*3+2]-=cz;
+}
+
+pBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,pBuf);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);
+
+cBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,cBuf);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(cols),gl.STATIC_DRAW);
+
+ld.textContent=n+' 个点 · 范围 '+maxR.toFixed(2);
+lt.textContent='预览完成';
+
+loading=false;
+setTimeout(function(){loadEl.classList.add('hide')},800);
+
+gl.enable(gl.DEPTH_TEST);
+gl.enable(gl.BLEND);
+gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+
+// 渲染循环
+function render(){
+requestAnimationFrame(render);
+if(autoRotate)rotY+=0.008;
+
+var aspect=c.width/c.height;
+var f=1/Math.tan(Math.PI/8);
+var far=Math.max(50,maxR*6);
+var nf=1/(0.1-far);
+var proj=[f/aspect,0,0,0,0,f,0,0,0,0,(far+0.1)*nf,-1,0,0,2*far*0.1*nf,0];
+
+var ex=0,ey=0.3,ez=-maxR*2.5;
+var zx=-ex,zy=-ey,zz=-ez;
+var zl=Math.sqrt(zx*zx+zy*zy+zz*zz);
+zx/=zl;zy/=zl;zz/=zl;
+var ux=0,uy=1,uz=0;
+var xx=uy*zz-uz*zy,xy=uz*zx-ux*zz,xz=ux*zy-uy*zx;
+var xl=Math.sqrt(xx*xx+xy*xy+xz*xz);
+xx/=xl;xy/=xl;xz/=xl;
+var yx=zy*xz-zz*xy,yy=zz*xx-zx*xz,yz=zx*xy-zy*xx;
+var view=[xx,yx,zx,0,xy,yy,zy,0,xz,yz,zz,0,-(xx*ex+xy*ey+xz*ez),-(yx*ex+yy*ey+yz*ez),-(zx*ex+zy*ey+zz*ez),1];
+
+var sc=Math.cos(rotY),ss=Math.sin(rotY);
+var model=[sc,0,ss,0,0,1,0,0,-ss,0,sc,0,0,0,0,1];
+var sc2=Math.cos(rotX),ss2=Math.sin(rotX);
+var model2=[1,0,0,0,0,sc2,-ss2,0,0,ss2,sc2,0,0,0,0,1];
+
+// model * model2
+var m=[];
+for(var i=0;i<4;i++)for(var j=0;j<4;j++)m[j*4+i]=model[i]*model2[j*4]+model[i+4]*model2[j*4+1]+model[i+8]*model2[j*4+2]+model[i+12]*model2[j*4+3];
+
+// proj * view * m
+var pv=[];
+for(var i=0;i<4;i++)for(var j=0;j<4;j++)pv[j*4+i]=proj[i]*view[j*4]+proj[i+4]*view[j*4+1]+proj[i+8]*view[j*4+2]+proj[i+12]*view[j*4+3];
+var mvp=[];
+for(var i=0;i<4;i++)for(var j=0;j<4;j++)mvp[j*4+i]=pv[i]*m[j*4]+pv[i+4]*m[j*4+1]+pv[i+8]*m[j*4+2]+pv[i+12]*m[j*4+3];
+
+gl.clearColor(0.04,0.04,0.1,1);
+gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+
+gl.bindBuffer(gl.ARRAY_BUFFER,pBuf);
+gl.enableVertexAttribArray(pa);gl.vertexAttribPointer(pa,3,gl.FLOAT,false,0,0);
+gl.bindBuffer(gl.ARRAY_BUFFER,cBuf);
+gl.enableVertexAttribArray(ca);gl.vertexAttribPointer(ca,3,gl.FLOAT,false,0,0);
+
+gl.uniformMatrix4fv(mu,false,new Float32Array(mvp));
+gl.drawArrays(gl.POINTS,0,count);
+}
+render();
+}
+})();
+</script>
+</body>
+</html>

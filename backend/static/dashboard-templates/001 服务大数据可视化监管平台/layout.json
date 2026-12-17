@@ -1,0 +1,21 @@
+{
+  "blocks": [
+    { "id": "hdr", "type": "header", "x": 0, "y": 0, "w": 1920, "h": 92, "title": "服务大数据可视化监管平台" },
+
+    { "id": "left-service", "type": "chart", "x": 24, "y": 112, "w": 464, "h": 300, "title": "服务情况" },
+    { "id": "left-hospital", "type": "list", "x": 24, "y": 432, "w": 464, "h": 300, "title": "医院列表", "lines": ["市人民医院", "市中心医院", "市妇幼保健院", "市中医院", "市第二人民医院", "市肿瘤医院"] },
+    { "id": "left-ratio", "type": "chart", "x": 24, "y": 752, "w": 464, "h": 304, "title": "服务占比" },
+
+    { "id": "num-total", "type": "number", "x": 512, "y": 112, "w": 206, "h": 122, "title": "服务总量", "value": "128,450", "unit": "次" },
+    { "id": "num-doctor", "type": "number", "x": 730, "y": 112, "w": 206, "h": 122, "title": "在线医生", "value": "3,260", "unit": "人" },
+    { "id": "num-book", "type": "number", "x": 948, "y": 112, "w": 206, "h": 122, "title": "预约总数", "value": "56,890", "unit": "次" },
+    { "id": "num-rate", "type": "number", "x": 1166, "y": 112, "w": 206, "h": 122, "title": "满意度", "value": "98.6", "unit": "%" },
+
+    { "id": "center-map", "type": "map", "x": 512, "y": 252, "w": 860, "h": 560, "title": "服务分布地图" },
+    { "id": "center-type", "type": "chart", "x": 512, "y": 832, "w": 860, "h": 224, "title": "服务类型分布" },
+
+    { "id": "right-rank", "type": "list", "x": 1396, "y": 112, "w": 500, "h": 300, "title": "科室排行", "lines": ["内科", "外科", "儿科", "妇产科", "骨科", "眼科"] },
+    { "id": "right-book", "type": "chart", "x": 1396, "y": 432, "w": 500, "h": 300, "title": "服务预约" },
+    { "id": "right-trend", "type": "chart", "x": 1396, "y": 752, "w": 500, "h": 304, "title": "预约趋势" }
+  ]
+}

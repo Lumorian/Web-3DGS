@@ -1,0 +1,265 @@
+<!--
+  QMCC 智慧园区综合态势大屏 —— 复刻自 Figma 设计稿「0047 高质量大屏智慧城市智慧园区 / 1-综合态势」
+  ★ 结构：2880×1080 基准舞台 + JS 等比缩放（iframe 内自适应）；
+  ★ 背景：设计稿整图为底（中央 3D 场景/顶部导航/静态视觉 100% 还原）；
+  ★ 动态层：左栏 4 KPI 跳动数字 / 右侧产业分布+人员概况 ECharts / 实时时钟 / 告警角标。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QMCC 智慧园区可视化总控平台 · 综合态势</title>
+<script src="js/echarts.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #02060f; }
+  #stage { position: absolute; left: 50%; top: 50%; width: 2880px; height: 1080px;
+    transform-origin: 0 0; }
+  #bg { position: absolute; inset: 0; background-image: url('1-综合态势.png');
+    background-size: 2880px 1080px; background-repeat: no-repeat; }
+
+  /* ---------- 遮罩不透明卡片（对齐原图左右栏） ---------- */
+  .panel { position: absolute; background: rgba(6, 16, 36, 0.88);
+    border: 1px solid rgba(74, 180, 255, 0.22); border-radius: 10px;
+    box-shadow: 0 0 18px rgba(10, 60, 120, 0.25), inset 0 0 24px rgba(20, 70, 140, 0.12); }
+  .panel .p-title { display: flex; align-items: center; gap: 8px; padding: 10px 14px 6px;
+    font-size: 17px; font-weight: 700; letter-spacing: 1px; color: #e6f2ff; }
+  .panel .p-title::before { content: ''; width: 10px; height: 10px; border-radius: 2px;
+    background: linear-gradient(135deg, #37c8ff, #1a7dff); box-shadow: 0 0 8px rgba(55, 200, 255, 0.9); }
+  .kpi-num { font-family: 'Consolas', 'Microsoft YaHei', sans-serif; color: #d9ecff;
+    text-shadow: 0 0 12px rgba(90, 190, 255, 0.55); font-weight: 700; }
+
+  /* 左栏 4 KPI */
+  #left-col { left: 30px; top: 128px; width: 300px; display: flex;
+    flex-direction: column; gap: 14px; background: none; border: none; box-shadow: none; }
+  .kpi-card { position: relative; height: 88px; display: flex; align-items: center; gap: 14px;
+    padding: 0 16px; background: rgba(6, 16, 36, 0.9); border: 1px solid rgba(74, 180, 255, 0.25);
+    border-left: 3px solid #2f9bff; border-radius: 8px;
+    box-shadow: 0 0 16px rgba(10, 60, 120, 0.3); }
+  .kpi-card .ico { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+    background: radial-gradient(circle at 32% 30%, rgba(80, 200, 255, 0.5), rgba(10, 40, 90, 0.9));
+    border: 1px solid rgba(90, 200, 255, 0.5); display: flex; align-items: center;
+    justify-content: center; font-size: 22px; }
+  .kpi-card .num { font-size: 34px; line-height: 1.1; }
+  .kpi-card .lab { font-size: 14px; color: #9fc2ff; margin-top: 2px; }
+
+  /* 左下跌落告警角标 */
+  #alert-corner { left: 30px; bottom: 26px; height: 40px; display: flex; align-items: center;
+    gap: 8px; padding: 0 14px; background: linear-gradient(90deg, rgba(160, 30, 40, 0.92), rgba(6, 16, 36, 0.9));
+    border: 1px solid rgba(255, 90, 90, 0.5); border-radius: 6px; color: #ffd7d7;
+    font-size: 15px; font-weight: 700; }
+  #alert-corner .tri { width: 0; height: 0; border-left: 8px solid transparent;
+    border-right: 8px solid transparent; border-top: 13px solid #ff5b5b; }
+
+  /* 右侧栏 */
+  #right-col { right: 22px; top: 86px; width: 1000px; height: 954px;
+    display: flex; flex-direction: column; gap: 12px; padding: 12px; }
+  .sec-row { display: flex; gap: 12px; min-height: 0; }
+
+  #sec-park  { flex: 1; display: flex; flex-direction: column; }
+  #sec-people{ flex: 0 0 232px; display: flex; flex-direction: column; }
+  #sec-map   { flex: 0 0 208px; display: flex; flex-direction: column; }
+  #sec-ind   { flex: 0 0 196px; display: flex; flex-direction: column; }
+  #sec-mon   { flex: 0 0 168px; display: flex; flex-direction: column; }
+
+  .park-info { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;
+    padding: 4px 14px 10px; }
+  .park-info .cell { background: rgba(20, 60, 120, 0.3); border: 1px solid rgba(74, 180, 255, 0.18);
+    border-radius: 7px; padding: 8px 10px; }
+  .park-info .cell b { display: block; font-size: 24px; }
+  .park-info .cell span { font-size: 12.5px; color: #8fb6e8; }
+  .park-names { display: flex; gap: 26px; padding: 2px 14px; font-size: 15px; color: #cfe6ff; }
+  .park-names i { font-style: normal; color: #8fb6e8; margin-right: 6px; }
+  .park-names em { font-style: normal; color: #ffd666; }
+
+  .people-wrap { display: flex; gap: 10px; padding: 0 14px 10px; flex: 1; min-height: 0; }
+  #chart-people { flex: 1; min-width: 0; }
+  .people-list { flex: 0 0 240px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+  .people-list .row { display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1px dashed rgba(126, 168, 255, 0.18); padding-bottom: 5px; font-size: 14px; color: #cfe6ff; }
+  .people-list .row b { font-size: 20px; color: #d9ecff; }
+
+  #map-pic { flex: 1; margin: 0 14px 12px; border-radius: 6px; border: 1px solid rgba(74, 180, 255, 0.25);
+    background-image: url('1-综合态势.png'); background-size: 2880px 1080px;
+    background-position: -1900px -700px; min-height: 0; }
+  #map-pic .tag { position: absolute; right: 24px; top: 40px; padding: 4px 12px; border-radius: 4px;
+    background: rgba(10, 34, 70, 0.85); border: 1px solid rgba(74, 180, 255, 0.4); color: #d9ecff; font-size: 13px; }
+
+  #chart-ind { flex: 1; margin: 0 14px 8px; min-height: 0; }
+
+  .mon-grid { display: flex; gap: 10px; padding: 0 14px 12px; flex: 1; min-height: 0; }
+  .mon-cam { flex: 1; min-width: 0; position: relative; border-radius: 6px; overflow: hidden;
+    border: 1px solid rgba(74, 180, 255, 0.3); background: linear-gradient(160deg, #0a1e3e, #061128); }
+  .mon-cam .cam-tag { position: absolute; left: 8px; bottom: 8px; padding: 2px 10px; border-radius: 4px;
+    background: rgba(6, 16, 36, 0.85); font-size: 13px; color: #cfe6ff; border: 1px solid rgba(74, 180, 255, 0.35); }
+  .mon-cam .cam-body { position: absolute; inset: 12px 24px; display: flex; align-items: center;
+    justify-content: center; color: rgba(140, 190, 255, 0.5); font-size: 46px; }
+  .mon-table { flex: 0 0 300px; display: flex; flex-direction: column; font-size: 13px; }
+  .mon-table .row { flex: 1; display: flex; align-items: center; border-bottom: 1px dashed rgba(126, 168, 255, 0.2); color: #cfe6ff; }
+  .mon-table .row:first-child { border-top: 1px solid rgba(74, 180, 255, 0.3); color: #8fb6e8; }
+  .mon-table .row span:first-child { width: 44px; text-align: center; }
+  .mon-table .row span:nth-child(2) { flex: 1; }
+  .mon-table .row span:last-child { width: 84px; text-align: center; }
+  .ok { color: #4cd964; } .warn { color: #ffcc4d; }
+
+  /* 顶部实时时钟（覆盖原图时间区） */
+  #clock { position: absolute; right: 42px; top: 12px; font-size: 30px; font-weight: 700;
+    font-family: 'Consolas', sans-serif; color: #c8ffe8; text-shadow: 0 0 10px rgba(90, 255, 190, 0.6); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div id="clock">14:47:54</div>
+
+  <!-- 左侧 KPI -->
+  <div id="left-col">
+    <div class="kpi-card"><div class="ico">👥</div><div><div class="num kpi-num" id="kpi-people">5481</div><div class="lab">园区总人数（人）</div></div></div>
+    <div class="kpi-card"><div class="ico">🅿️</div><div><div class="num kpi-num" id="kpi-car">361</div><div class="lab">新增车位（个）</div></div></div>
+    <div class="kpi-card"><div class="ico">⚡</div><div><div class="num kpi-num" id="kpi-alert">3</div><div class="lab">减免告警（个）</div></div></div>
+    <div class="kpi-card"><div class="ico">🔧</div><div><div class="num kpi-num" id="kpi-dev">24</div><div class="lab">异常设备（台）</div></div></div>
+  </div>
+
+  <!-- 告警角标 -->
+  <div id="alert-corner" class="panel"><span class="tri"></span><span class="kpi-num" id="alert-num">3</span><span>条告警待处理</span></div>
+
+  <!-- 右侧栏 -->
+  <div id="right-col" class="panel">
+    <div id="sec-park" class="panel">
+      <div class="p-title">园区简介</div>
+      <div class="park-names"><span><i>园区名称</i><em>廊下智慧园</em></span><span><i>行业</i><em>智能制造</em></span></div>
+      <div class="park-info">
+        <div class="cell"><b class="kpi-num">87,420</b><span>总用地面积 ㎡</span></div>
+        <div class="cell"><b class="kpi-num">18</b><span>总建筑面积 ㎡</span></div>
+        <div class="cell"><b class="kpi-num" id="pc-emp">5481</b><span>办公人数</span></div>
+        <div class="cell"><b class="kpi-num">248</b><span>办公楼层</span></div>
+        <div class="cell"><b class="kpi-num">157</b><span>入驻企业</span></div>
+        <div class="cell"><b class="kpi-num">68%</b><span>入驻率</span></div>
+      </div>
+    </div>
+
+    <div id="sec-people" class="panel">
+      <div class="p-title">人员概况</div>
+      <div class="people-wrap">
+        <div id="chart-people"></div>
+        <div class="people-list">
+          <div class="row"><span>园区内人员</span><b class="kpi-num">4,566</b></div>
+          <div class="row"><span>到访员工</span><b class="kpi-num" id="pl-staff">236</b></div>
+          <div class="row"><span>参观游客</span><b class="kpi-num">1,807</b></div>
+          <div class="row"><span>流动车辆</span><b class="kpi-num">32</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sec-map" class="panel">
+      <div class="p-title">园区平面图</div>
+      <div id="map-pic">
+        <div class="tag">▼ 园区平面示意图</div>
+      </div>
+    </div>
+
+    <div id="sec-ind" class="panel">
+      <div class="p-title">园区产业分布</div>
+      <div id="chart-ind"></div>
+    </div>
+
+    <div id="sec-mon" class="panel">
+      <div class="p-title">重点关注区域</div>
+      <div class="mon-grid">
+        <div class="mon-cam"><div class="cam-body">🚧</div><div class="cam-tag">📍 7号入口</div></div>
+        <div class="mon-cam"><div class="cam-body">🚘</div><div class="cam-tag">📍 4号门卡</div></div>
+        <div class="mon-table">
+          <div class="row"><span>序号</span><span>位置</span><span>状态</span></div>
+          <div class="row"><span>1</span><span>7号入口</span><span class="ok">正常</span></div>
+          <div class="row"><span>2</span><span>4号门卡</span><span class="warn">未监控</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var BASE_W = 2880, BASE_H = 1080;
+  var stage = document.getElementById('stage');
+  function fit() {
+    var s = Math.min(window.innerWidth / BASE_W, window.innerHeight / BASE_H);
+    stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+  }
+  stage.style.left = '50%';
+  stage.style.top = '50%';
+  window.addEventListener('resize', fit);
+  fit();
+
+  /* 实时时钟 */
+  var clock = document.getElementById('clock');
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function tick() {
+    var d = new Date();
+    clock.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* KPI 微跳动（模拟实时） */
+  var kpi = { people: 5481, car: 361, alert: 3, dev: 24, emp: 5481, staff: 236 };
+  function jitter() {
+    return Math.round(Math.random() * 2 - 1);
+  }
+  setInterval(function () {
+    kpi.people = Math.max(5000, kpi.people + jitter());
+    kpi.car    = Math.max(0, kpi.car + jitter());
+    kpi.dev    = Math.max(0, kpi.dev + jitter());
+    kpi.emp    = kpi.people;
+    kpi.staff  = Math.max(0, kpi.staff + jitter());
+    document.getElementById('kpi-people').textContent = kpi.people.toLocaleString();
+    document.getElementById('kpi-car').textContent = kpi.car;
+    document.getElementById('kpi-alert').textContent = kpi.alert;
+    document.getElementById('kpi-dev').textContent = kpi.dev;
+    document.getElementById('pc-emp').textContent = kpi.emp.toLocaleString();
+    document.getElementById('pl-staff').textContent = kpi.staff;
+  }, 2600);
+
+  /* 人员概况环形图 */
+  var peopleChart = echarts.init(document.getElementById('chart-people'));
+  peopleChart.setOption({
+    tooltip: { trigger: 'item' },
+    legend: { bottom: 0, textStyle: { color: '#9fc2ff', fontSize: 11 }, itemWidth: 10, itemHeight: 10 },
+    series: [{
+      type: 'pie', radius: ['46%', '68%'], center: ['50%', '46%'],
+      label: { show: true, position: 'center', formatter: '4,566\n{line|园区内人员}', lineHeight: 20,
+        rich: { line: { color: '#9fc2ff', fontSize: 12, lineHeight: 20 } },
+        color: '#e6f2ff', fontSize: 22, fontWeight: 700 },
+      data: [
+        { value: 4566, name: '园区内人员', itemStyle: { color: '#4a9eff' } },
+        { value: 236,   name: '到访员工',   itemStyle: { color: '#37c8ff' } },
+        { value: 1807,  name: '参观游客',   itemStyle: { color: '#2fd6b5' } },
+      ],
+    }],
+  });
+  setInterval(function () { peopleChart.resize(); }, 500);
+
+  /* 产业分布横向条形 */
+  var ind = ['研发创新', '软件信息', '现代农业', '新型材料', '现代装备', '智能制造', '生态环保', '新型能源'];
+  var vals = [7, 6, 4, 9, 19, 12, 8, 5];
+  var indChart = echarts.init(document.getElementById('chart-ind'));
+  indChart.setOption({
+    grid: { left: 86, right: 56, top: 6, bottom: 6 },
+    tooltip: { trigger: 'axis' },
+    xAxis: { type: 'value', splitLine: { lineStyle: { color: 'rgba(126,168,255,0.15)' } }, axisLabel: { color: '#8fb6e8', fontSize: 10 } },
+    yAxis: { type: 'category', data: ind, axisLabel: { color: '#cfe6ff', fontSize: 12 }, axisLine: { lineStyle: { color: 'rgba(74,180,255,0.3)' } } },
+    series: [{
+      type: 'bar', data: vals, barWidth: 12,
+      label: { show: true, position: 'right', color: '#9fc2ff', fontSize: 11 },
+      itemStyle: {
+        borderRadius: 6,
+        color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+          { offset: 0, color: '#1a7dff' }, { offset: 1, color: '#37c8ff' }]),
+      },
+    }],
+  });
+  setInterval(function () { indChart.resize(); }, 500);
+})();
+</script>
+</body>
+</html>

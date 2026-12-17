@@ -1,0 +1,1626 @@
+{
+  "gizmo": [
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular transform-row pcui-container",
+      "text": "位置",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "class": "pcui-element font-regular transform-label pcui-label",
+      "text": "位置",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular transform-expand pcui-disabled pcui-vector-input",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular transform-row pcui-container",
+      "text": "旋转",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "class": "pcui-element font-regular transform-label pcui-label",
+      "text": "旋转",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular transform-expand pcui-disabled pcui-vector-input",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular transform-row pcui-container",
+      "text": "缩放",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "class": "pcui-element font-regular transform-label pcui-label",
+      "text": "缩放",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular transform-expand pcui-disabled pcui-input-element pcui-numeric-input",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-slider-handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-slider-handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-slider-handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-slider-handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-slider-handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-slider-handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-slider-handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-slider-handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-slider-handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-slider-handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "bottom-toolbar-undo",
+      "class": "pcui-element font-regular bottom-toolbar-button pcui-disabled pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "bottom-toolbar-redo",
+      "class": "pcui-element font-regular bottom-toolbar-button pcui-disabled pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular bottom-toolbar-separator",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "bottom-toolbar-picker",
+      "class": "pcui-element font-regular bottom-toolbar-tool pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "bottom-toolbar-lasso",
+      "class": "pcui-element font-regular bottom-toolbar-tool pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "bottom-toolbar-polygon",
+      "class": "pcui-element font-regular bottom-toolbar-tool pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "bottom-toolbar-brush",
+      "class": "pcui-element font-regular bottom-toolbar-tool pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "bottom-toolbar-flood",
+      "class": "pcui-element font-regular bottom-toolbar-tool pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "bottom-toolbar-eyedropper",
+      "class": "pcui-element font-regular bottom-toolbar-tool pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular bottom-toolbar-separator",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "bottom-toolbar-sphere",
+      "class": "pcui-element font-regular bottom-toolbar-tool pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "bottom-toolbar-box",
+      "class": "pcui-element font-regular bottom-toolbar-tool pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular bottom-toolbar-separator",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "bottom-toolbar-move",
+      "class": "pcui-element font-regular bottom-toolbar-tool pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "bottom-toolbar-rotate",
+      "class": "pcui-element font-regular bottom-toolbar-tool pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "bottom-toolbar-scale",
+      "class": "pcui-element font-regular bottom-toolbar-tool pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular bottom-toolbar-separator",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "bottom-toolbar-measure",
+      "class": "pcui-element font-regular bottom-toolbar-tool pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "bottom-toolbar-orient",
+      "class": "pcui-element font-regular bottom-toolbar-tool pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "bottom-toolbar-coord-space",
+      "class": "pcui-element font-regular bottom-toolbar-toggle pcui-button active",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "bottom-toolbar-origin",
+      "class": "pcui-element font-regular bottom-toolbar-toggle pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "right-toolbar-mode-toggle",
+      "class": "pcui-element font-regular right-toolbar-toggle pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "right-toolbar-show-hide",
+      "class": "pcui-element font-regular right-toolbar-toggle pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular right-toolbar-separator",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "right-toolbar-orbit-mode",
+      "class": "pcui-element font-regular right-toolbar-toggle active pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "right-toolbar-fly-mode",
+      "class": "pcui-element font-regular right-toolbar-toggle pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular right-toolbar-separator",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "right-toolbar-frame-selection",
+      "class": "pcui-element font-regular right-toolbar-button pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "right-toolbar-camera-origin",
+      "class": "pcui-element font-regular right-toolbar-button pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular right-toolbar-separator",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "right-toolbar-color-panel",
+      "class": "pcui-element font-regular right-toolbar-toggle pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "right-toolbar-options",
+      "class": "pcui-element font-regular right-toolbar-toggle pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar pcui-hidden pcui-container",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar pcui-hidden pcui-container",
+      "text": "位置半径",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-mode pcui-button active",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-mode pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-separator",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-op pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-op pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-op pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-op pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-label pcui-label",
+      "text": "位置",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-vector pcui-vector-input",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-label pcui-label",
+      "text": "半径",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar pcui-hidden pcui-container",
+      "text": "位置大小旋转",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-mode pcui-button active",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-mode pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-mode pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-separator",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-op pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-op pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-op pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-op pcui-button",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-label pcui-label",
+      "text": "位置",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-vector pcui-vector-input",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-label pcui-label",
+      "text": "大小",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-vector pcui-vector-input",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-label pcui-hidden pcui-label",
+      "text": "旋转",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-vector pcui-hidden pcui-vector-input",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar pcui-hidden pcui-container",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar select-toolbar-tool pcui-hidden pcui-container",
+      "text": "放置2个点以测量长度清除",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-label pcui-label",
+      "text": "放置2个点以测量",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-label pcui-label",
+      "text": "长度",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-button pcui-disabled pcui-button",
+      "text": "清除",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar select-toolbar-tool pcui-hidden pcui-container",
+      "text": "放置3个点以定义平面对齐到网格清除",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-label pcui-label",
+      "text": "放置3个点以定义平面",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-button pcui-disabled pcui-button",
+      "text": "对齐到网格",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar-button pcui-disabled pcui-button",
+      "text": "清除",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-slider-handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-slider-handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-slider-handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-slider-handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-slider-handle",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular tooltips pcui-hidden pcui-container",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "",
+      "class": "pcui-element font-regular tooltips-content pcui-label",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    }
+  ],
+  "ccChildren": [
+    {
+      "tag": "CANVAS",
+      "id": "canvas",
+      "class": "",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 811
+      }
+    },
+    {
+      "tag": "SPAN",
+      "id": "app-label",
+      "class": "pcui-element font-regular pcui-label",
+      "text": "SUPERSPLAT v2.32.3",
+      "rect": {
+        "x": 243,
+        "y": 771,
+        "w": 121,
+        "h": 14
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "camera-info-overlay",
+      "class": "pcui-element font-regular pcui-hidden pcui-container",
+      "text": "PT",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "tools-container",
+      "class": "pcui-element font-regular pcui-container",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "scene-panel",
+      "class": "pcui-element font-regular panel pcui-container",
+      "text": "场景管理器变换位置旋转缩放",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "settings-panel",
+      "class": "pcui-element font-regular panel pcui-hidden pcui-container",
+      "text": "设置语言自动自动EnglishDeutschEspañolFrançais日本",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "color-panel",
+      "class": "pcui-element font-regular panel pcui-hidden pcui-container",
+      "text": "颜色色调温度饱和度亮度黑点白点透明度",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "bottom-toolbar",
+      "class": "pcui-element font-regular pcui-container",
+      "text": "",
+      "rect": {
+        "x": 187,
+        "y": 733,
+        "w": 16,
+        "h": 54
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "right-toolbar",
+      "class": "pcui-element font-regular pcui-container",
+      "text": "",
+      "rect": {
+        "x": 312,
+        "y": 398,
+        "w": 54,
+        "h": 16
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "mode-toggle",
+      "class": "pcui-element font-regular centers-mode pcui-container",
+      "text": "中心模式环模式",
+      "rect": {
+        "x": 135,
+        "y": 0,
+        "w": 136,
+        "h": 28
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "menu",
+      "class": "pcui-element font-regular pcui-container",
+      "text": "文件编辑选择渲染帮助   新建打开打开最近〉保存另存为...导入...导出〉  ",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "view-cube-container",
+      "class": "pcui-element font-regular pcui-container",
+      "text": "XYZ",
+      "rect": {
+        "x": 250,
+        "y": 0,
+        "w": 140,
+        "h": 140
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar pcui-hidden pcui-container",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar pcui-hidden pcui-container",
+      "text": "位置半径",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar pcui-hidden pcui-container",
+      "text": "位置大小旋转",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar pcui-hidden pcui-container",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "svg",
+      "id": "measure-tool-svg",
+      "class": "[object SVGAnimatedString]",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar select-toolbar-tool pcui-hidden pcui-container",
+      "text": "放置2个点以测量长度清除",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "DIV",
+      "id": "",
+      "class": "pcui-element font-regular select-toolbar select-toolbar-tool pcui-hidden pcui-container",
+      "text": "放置3个点以定义平面对齐到网格清除",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "tag": "svg",
+      "id": "bound-dimensions-svg",
+      "class": "[object SVGAnimatedString]",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+# ═══════════════════════════════════════════════════════════════════════════
+# Web3D 离线部署 compose（方式 B：镜像 tar + 预构建 dist，不含源码）
+# 由 deploy.bat / deploy.sh 在「离线交付」场景下使用。
+# 镜像来自本地 load 的 tar 包，不执行 docker build，因此客户服务器无需源码。
+# ═══════════════════════════════════════════════════════════════════════════
+name: web3d
+
+services:
+  # Web3D Backend API（镜像为本地 load 的 tar 包，非 build）
+  web3d-backend:
+    image: web3d-backend:offline
+    container_name: web3d-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://web3d_user:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@web3d-postgres:5432/web3d
+      - REDIS_URL=redis://:${REDIS_PASSWORD:?Set REDIS_PASSWORD}@web3d-redis:6379/0
+      - REDIS_ENABLED=true
+      - SECRET_KEY=${SECRET_KEY:?Set SECRET_KEY}
+      - DEBUG=false
+      - ENVIRONMENT=production
+      # ★ 指向容器内的转换微服务（原默认 localhost:3001 在 Docker 网络中不可达）
+      - NODE_SERVICE_URL=http://web3d-convert:3001
+      # 开箱即用数据自同步：若 backend/seed/web3d.db 存在，启动时自动把开发数据同步进 PG
+      # （backend 启动钩子会先判文件是否存在，缺失则安全跳过，不影响正常启动）
+      - AUTO_MIGRATE_SEED=/app/seed/web3d.db
+      # ★ 容器内项目根显式声明为 /app（离线镜像把 backend/app 复制到 /app，
+      #   比开发少一级 backend/，否则 get_project_root() 会错算成 / 而非 /app/models）
+      - PROJECT_ROOT=/app
+    depends_on:
+      web3d-postgres:
+        condition: service_healthy
+      web3d-redis:
+        condition: service_healthy
+    volumes:
+      # 与 web3d-convert 共享，确保转换中间文件/模型文件两边路径一致
+      - ./uploads:/app/uploads
+      - ./models:/app/models
+      # ★ 封面/缩略图：对齐开发态 main.py 的 mount("/app", backend/static)
+      #   开发态真身在 backend/static/covers/，此处挂进容器 /app/static，
+      #   由后端按开发态同一契约服务 /app/covers/，nginx 仅做 proxy 透传。
+      - ./static:/app/static
+      - ./logs:/app/logs
+      # 开发数据种子：打包时把开发机 web3d.db 复制到此目录即开启开箱即用数据
+      - ./seed:/app/seed:ro
+    networks:
+      - web3d-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+  # Web3D 模型格式转换微服务（splat-transform，对应镜像 web3d-convert:offline）
+  web3d-convert:
+    image: web3d-convert:offline
+    container_name: web3d-convert
+    ports:
+      - "3001:3001"
+    volumes:
+      # 必须与 web3d-backend 挂载相同的宿主机目录，转换才能读写同一批文件
+      - ./uploads:/app/uploads
+      - ./models:/app/models
+    depends_on:
+      web3d-backend:
+        condition: service_healthy
+    networks:
+      - web3d-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  web3d-postgres:
+    image: postgres:16-alpine
+    container_name: web3d-postgres
+    environment:
+      POSTGRES_DB: web3d
+      POSTGRES_USER: web3d_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    ports:
+      - "25432:5432"
+    volumes:
+      - web3d_postgres_data:/var/lib/postgresql/data
+      - ./database/init_database.sql:/docker-entrypoint-initdb.d/01-init.sql
+    networks:
+      - web3d-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U web3d_user -d web3d"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  web3d-redis:
+    image: redis:7-alpine
+    container_name: web3d-redis
+    command: redis-server --requirepass ${REDIS_PASSWORD:?Set REDIS_PASSWORD} --maxmemory 256mb --maxmemory-policy allkeys-lru
+    ports:
+      - "26379:6379"
+    volumes:
+      - web3d_redis_data:/data
+    networks:
+      - web3d-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:?Set REDIS_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  web3d-minio:
+    image: minio/minio:latest
+    container_name: web3d-minio
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - web3d_minio_data:/data
+    command: server /data --console-address ":9001"
+    networks:
+      - web3d-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # Nginx 反向代理（镜像同样来自本地 tar 包）
+  web3d-nginx:
+    image: web3d-nginx:offline
+    container_name: web3d-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      # 生产模式：挂载前端构建后的静态文件（dist 目录，随交付包提供）
+      - ../src/web-frontend/dist:/usr/share/nginx/html:ro
+      # 封面/缩略图与 3D 模型文件统一由后端按开发态契约服务（mount /app 与 /static-models），
+      # nginx 仅做 proxy_pass 透传，不再在 nginx 侧 alias 静态目录（避免 MIME/白名单丢失、双轨维护）。
+      # Nginx 配置（挂载后改配置无需重建镜像）
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      # SSL 证书目录（如需 HTTPS，把证书放到 nginx/ssl 后挂载）
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+    depends_on:
+      web3d-backend:
+        condition: service_healthy
+    networks:
+      - web3d-network
+    restart: unless-stopped
+
+volumes:
+  web3d_postgres_data:
+    driver: local
+  web3d_redis_data:
+    driver: local
+  web3d_minio_data:
+    driver: local
+
+networks:
+  web3d-network:
+    driver: bridge
+    name: web3d-network

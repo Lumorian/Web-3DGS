@@ -1,0 +1,93 @@
+# ============================================================================
+# Web3D 数据服务-only（原生跑后端/前端，Docker 只管数据）
+# ----------------------------------------------------------------------------
+# 适用场景：目标机已装 Python 3.12 + Node.js，不想加载 7.45GB 的 backend 镜像。
+#   后端 / 转换服务 / 前端  → 宿主机原生运行（见下方「原生启动命令」）
+#   postgres / redis / minio → Docker 起（体积小，秒级加载）
+#
+# 端口与离线版(docker-compose.offline.yml)保持一致，故原生后端用 localhost 即可连：
+#   postgres 25432 | redis 26379 | minio 9000/9001
+#
+# 使用：
+#   cd backend
+#   docker compose -f docker-compose.data-only.yml up -d
+# 停止：
+#   docker compose -f docker-compose.data-only.yml down
+# 清数据（慎用）：
+#   docker compose -f docker-compose.data-only.yml down -v
+# ============================================================================
+services:
+  web3d-postgres:
+    image: postgres:16-alpine
+    container_name: web3d-postgres
+    environment:
+      POSTGRES_DB: web3d
+      POSTGRES_USER: web3d_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    ports:
+      - "25432:5432"
+    volumes:
+      - web3d_pg_data:/var/lib/postgresql/data
+      - ./database/init_database.sql:/docker-entrypoint-initdb.d/01-init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U web3d_user -d web3d"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - web3d-network
+    restart: unless-stopped
+
+  web3d-redis:
+    image: redis:7-alpine
+    container_name: web3d-redis
+    command: redis-server --requirepass ${REDIS_PASSWORD:?Set REDIS_PASSWORD} --maxmemory 256mb --maxmemory-policy allkeys-lru
+    ports:
+      - "26379:6379"
+    volumes:
+      - web3d_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:?Set REDIS_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    networks:
+      - web3d-network
+    restart: unless-stopped
+
+  web3d-minio:
+    image: minio/minio:latest
+    container_name: web3d-minio
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - web3d_minio_data:/data
+    command: server /data --console-address ":9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - web3d-network
+    restart: unless-stopped
+
+volumes:
+  web3d_pg_data:
+    driver: local
+  web3d_redis_data:
+    driver: local
+  web3d_minio_data:
+    driver: local
+
+networks:
+  web3d-network:
+    driver: bridge
+    name: web3d-network

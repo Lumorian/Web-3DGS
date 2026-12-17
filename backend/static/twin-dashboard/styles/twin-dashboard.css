@@ -1,0 +1,341 @@
+/* TwinViewer v1.1 — 布局与 HUD 样式 */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0f19;
+  color: #e2e8f0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+#viewport {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+#viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 顶部 HUD */
+#top-hud {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.hud-pill {
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  color: #e2e8f0;
+  backdrop-filter: blur(6px);
+  pointer-events: auto;
+}
+
+.hud-pill .label {
+  color: #94a3b8;
+  margin-right: 6px;
+}
+
+.hud-pill.success .value {
+  color: #4ade80;
+}
+
+.hud-pill.warn .value {
+  color: #facc15;
+}
+
+.hud-pill.error .value {
+  color: #f87171;
+}
+
+/* 左侧面板 */
+#left-panel {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  bottom: 16px;
+  width: 280px;
+  z-index: 10;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 12px;
+  padding: 16px;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  pointer-events: auto;
+}
+
+.panel-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.panel-subtitle {
+  font-size: 12px;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.layer-card {
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.layer-card h4 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-dot.ready {
+  background: #4ade80;
+  box-shadow: 0 0 6px #4ade80;
+}
+
+.status-dot.loading {
+  background: #facc15;
+  box-shadow: 0 0 6px #facc15;
+  animation: pulse 1.2s infinite;
+}
+
+.status-dot.error {
+  background: #f87171;
+  box-shadow: 0 0 6px #f87171;
+}
+
+.status-dot.off {
+  background: #475569;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.layer-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.layer-actions button {
+  flex: 1;
+  min-width: 70px;
+  padding: 6px 10px;
+  font-size: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 6px;
+  background: rgba(51, 65, 85, 0.6);
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.layer-actions button:hover {
+  background: rgba(71, 85, 105, 0.8);
+  border-color: rgba(148, 163, 184, 0.45);
+}
+
+.layer-actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 变换表单 */
+.transform-group {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 8px 10px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.transform-group label {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.transform-group input {
+  width: 100%;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 6px;
+  padding: 5px 8px;
+  color: #e2e8f0;
+  font-size: 12px;
+}
+
+.transform-group input:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+.apply-btn {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  padding: 7px 0;
+  background: #3b82f6;
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.apply-btn:hover {
+  background: #2563eb;
+}
+
+.apply-btn:disabled {
+  background: #475569;
+  cursor: not-allowed;
+}
+
+/* 日志 */
+#log {
+  flex: 1;
+  min-height: 80px;
+  background: rgba(2, 6, 23, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 11px;
+  line-height: 1.5;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  color: #cbd5e1;
+}
+
+#log .error {
+  color: #f87171;
+}
+
+#log .warn {
+  color: #facc15;
+}
+
+#log .info {
+  color: #60a5fa;
+}
+
+/* 右侧预览 */
+#right-stack {
+  position: absolute;
+  top: 72px;
+  right: 16px;
+  bottom: 16px;
+  width: 340px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.preview-card {
+  flex: 1;
+  min-height: 0;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+}
+
+.preview-card.hidden {
+  display: none;
+}
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: rgba(30, 41, 59, 0.6);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.preview-header span {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.preview-header button {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.preview-header button:hover {
+  color: #e2e8f0;
+}
+
+.preview-frame {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: #000;
+}
+
+/* 右下坐标辅助 */
+#axis-gizmo {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: 80px;
+  height: 80px;
+  z-index: 10;
+  pointer-events: none;
+}

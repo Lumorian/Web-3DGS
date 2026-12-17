@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数字联动编辑器 · TwinViewer v1.1</title>
+  <link rel="stylesheet" href="./styles/twin-dashboard.css" />
+  <script src="./playcanvas.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <div id="viewport"></div>
+
+    <!-- 顶部 HUD -->
+    <div id="top-hud">
+      <div class="hud-pill">
+        <span class="label">引擎</span>
+        <span class="value" id="hud-engine">PlayCanvas</span>
+      </div>
+      <div class="hud-pill">
+        <span class="label">FPS</span>
+        <span class="value" id="hud-fps">--</span>
+      </div>
+      <div class="hud-pill warn">
+        <span class="label">GLB</span>
+        <span class="value" id="hud-glb">未加载</span>
+      </div>
+    </div>
+
+    <!-- 左侧面板（由 JS 填充图层卡、变换表单、日志） -->
+    <aside id="left-panel">
+      <div>
+        <h2 class="panel-title">数字联动编辑器</h2>
+        <p class="panel-subtitle">TwinViewer v1.1 · 多模型同场骨架</p>
+      </div>
+      <div id="log"></div>
+    </aside>
+
+    <!-- 右侧 iframe 预览栈 -->
+    <div id="right-stack"></div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

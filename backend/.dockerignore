@@ -1,0 +1,32 @@
+# 依赖与虚拟环境（镜像内重新安装）
+venv/
+__pycache__/
+*.pyc
+
+# 数据库与日志（运行时挂载/生成）
+*.db
+*.log
+logs/
+web3d_test.db
+
+# 本地脚本与调试文件
+_set_db_key.py
+_verify_multiview.py
+*.bat
+start.sh
+restart_backend.bat
+check_status.bat
+diagnose_and_fix.bat
+nul
+
+# 前端/模型大文件（不需要进后端镜像）
+static/covers/
+models/
+uploads/
+previews/
+assets/
+
+# 文档
+README.md
+tests/
+pytest.ini

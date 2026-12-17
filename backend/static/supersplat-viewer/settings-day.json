@@ -1,0 +1,51 @@
+{
+  "version": 2,
+  "tonemapping": "aces2",
+  "highPrecisionRendering": true,
+  "background": {
+    "color": [0.964, 0.964, 0.964]
+  },
+  "postEffectSettings": {
+    "sharpness": {
+      "enabled": true,
+      "amount": 0.25
+    },
+    "bloom": {
+      "enabled": true,
+      "intensity": 0.03,
+      "blurLevel": 4
+    },
+    "grading": {
+      "enabled": true,
+      "brightness": 0.01,
+      "contrast": 1.04,
+      "saturation": 1.08,
+      "tint": [1.0, 1.0, 1.0]
+    },
+    "vignette": {
+      "enabled": true,
+      "intensity": 0.1,
+      "inner": 0.4,
+      "outer": 1.15,
+      "curvature": 0.2
+    },
+    "fringing": {
+      "enabled": false,
+      "intensity": 1
+    }
+  },
+  "controls": {
+    "min-zoom": 0.01,
+    "max-zoom": 100,
+    "zoom-sensitivity": 0.8,
+    "orbit-sensitivity": 0.8
+  },
+  "animTracks": [],
+  "cameras": [],
+  "annotations": [],
+  "startMode": "default",
+  "show": {
+    "grid": false,
+    "bound": false
+  }
+}

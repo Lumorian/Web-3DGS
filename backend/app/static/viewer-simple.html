@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>3D Viewer</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a1a;overflow:hidden;touch-action:none}
+canvas{display:block;width:100vw;height:100vh}
+#info{position:fixed;bottom:16px;left:16px;color:#6c5ce7;font:12px sans-serif}
+#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0a0a1a;z-index:100;transition:opacity .3s}
+#loading.hide{opacity:0;pointer-events:none}
+.spinner{width:40px;height:40px;border:3px solid rgba(108,92,231,.3);border-top-color:#6c5ce7;border-radius:50%;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+#loading-text{margin-top:12px;color:#fff;font:14px sans-serif}
+</style>
+</head>
+<body>
+<div id="loading"><div style="text-align:center"><div class="spinner"></div><div id="loading-text">加载中...</div></div></div>
+<canvas id="c"></canvas>
+<div id="info">拖拽旋转 · 双指缩放</div>
+
+<script>
+// 简化版 Three.js 核心（内联，不依赖 CDN）
+const THREE={};
+
+// Vector3
+THREE.Vector3=function(x,y,z){this.x=x||0;this.y=y||0;this.z=z||0};
+THREE.Vector3.prototype={
+set:function(x,y,z){this.x=x;this.y=y;this.z=z;return this},
+clone:function(){return new THREE.Vector3(this.x,this.y,this.z)},
+add:function(v){this.x+=v.x;this.y+=v.y;this.z+=v.z;return this},
+sub:function(v){this.x-=v.x;this.y-=v.y;this.z-=v.z;return this},
+multiplyScalar:function(s){this.x*=s;this.y*=s;this.z*=s;return this},
+length:function(){return Math.sqrt(this.x*this.x+this.y*this.y+this.z*this.z)},
+normalize:function(){const l=this.length();if(l>0)this.multiplyScalar(1/l);return this},
+dot:function(v){return this.x*v.x+this.y*v.y+this.z*v.z},
+cross:function(v){const x=this.y*v.z-this.z*v.y,y=this.z*v.x-this.x*v.z,z=this.x*v.y-this.y*v.x;this.x=x;this.y=y;this.z=z;return this}
+};
+
+// Matrix4
+THREE.Matrix4=function(){this.elements=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]};
+THREE.Matrix4.prototype={
+identity:function(){this.elements=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];return this},
+multiply:function(m){
+const a=this.elements,b=m.elements,r=[];
+for(let i=0;i<4;i++)for(let j=0;j<4;j++)r[j*4+i]=a[i]*b[j*4]+a[i+4]*b[j*4+1]+a[i+8]*b[j*4+2]+a[i+12]*b[j*4+3];
+this.elements=r;return this
+},
+multiplyMatrices:function(a,b){
+const ae=a.elements,be=b.elements,te=this.elements;
+for(let i=0;i<4;i++)for(let j=0;j<4;j++)te[j*4+i]=ae[i]*be[j*4]+ae[i+4]*be[j*4+1]+ae[i+8]*be[j*4+2]+ae[i+12]*be[j*4+3];
+return this
+},
+multiplyScalar:function(s){for(let i=0;i<16;i++)this.elements[i]*=s;return this},
+makeRotationY:function(t){const c=Math.cos(t),s=Math.sin(t);this.elements=[c,0,s,0,0,1,0,0,-s,0,c,0,0,0,0,1];return this},
+makeRotationX:function(t){const c=Math.cos(t),s=Math.sin(t);this.elements=[1,0,0,0,0,c,-s,0,0,s,c,0,0,0,0,1];return this},
+makePerspective:function(fov,aspect,near,far){const f=1/Math.tan(fov/2),nf=1/(near-far);this.elements=[f/aspect,0,0,0,0,f,0,0,0,0,(far+near)*nf,-1,0,0,2*far*near*nf,0];return this},
+makeTranslation:function(x,y,z){this.elements=[1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1];return this}
+};
+
+// PLY 加载器（简化版）
+function parsePLY(data){
+const lines=data.split('\n');
+let i=0,vertexCount=0,faceCount=0;
+let xIdx=-1,yIdx=-1,zIdx=-1;
+let headerEnd=false;
+const props=[];
+
+// 解析 header
+for(;i<lines.length;i++){
+const line=lines[i].trim();
+if(line.startsWith('element vertex')){vertexCount=parseInt(line.split(' ')[2])}
+else if(line.startsWith('element face')){faceCount=parseInt(line.split(' ')[2])}
+else if(line.startsWith('property float')){const parts=line.split(' ');props.push(parts[2]);if(parts[2]==='x')xIdx=props.length-1;if(parts[2]==='y')yIdx=props.length-1;if(parts[2]==='z')zIdx=props.length-1}
+else if(line==='end_header'){headerEnd=true;i++;break}
+}
+
+if(!headerEnd||xIdx<0)return null;
+
+const vertices=[],faces=[];
+for(let v=0;v<vertexCount&&i<lines.length;v++,i++){
+const parts=lines[i].trim().split(/\s+/).map(parseFloat);
+vertices.push(parts[xIdx],parts[yIdx],parts[zIdx]);
+}
+
+// 跳过面数据（点云模式不需要）
+return{vertices:new Float32Array(vertices)};
+}
+
+// 加载 PLY
+async function loadPLY(url,onProgress){
+const res=await fetch(url);
+const total=+res.headers.get('content-length')||0;
+const reader=res.body.getReader();
+let received=0,chunks=[];
+
+while(true){
+const {done,value}=await reader.read();
+if(done)break;
+chunks.push(value);
+received+=value.length;
+onProgress?.(received,total);
+}
+
+const all=new Uint8Array(received);
+let pos=0;
+for(const chunk of chunks){all.set(chunk,pos);pos+=chunk.length}
+
+const text=new TextDecoder().decode(all);
+return parsePLY(text);
+}
+
+// WebGL 初始化
+function initGL(canvas){
+const gl=canvas.getContext('webgl')||canvas.getContext('experimental-webgl');
+if(!gl)return null;
+
+// 着色器
+const vs=`attribute vec3 aPos;attribute vec3 aColor;varying vec3 vColor;uniform mat4 uMVP;void main(){vColor=aColor;gl_Position=uMVP*vec4(aPos,1.0);gl_PointSize=2.0;}`;
+const fs=`precision mediump float;varying vec3 vColor;void main(){gl_FragColor=vec4(vColor,1.0);}`;
+
+function compile(type,src){
+const s=gl.createShader(type);
+gl.shaderSource(s,src);
+gl.compileShader(s);
+return s;
+}
+
+const prog=gl.createProgram();
+gl.attachShader(prog,compile(gl.VERTEX_SHADER,vs));
+gl.attachShader(prog,compile(gl.FRAGMENT_SHADER,fs));
+gl.linkProgram(prog);
+gl.useProgram(prog);
+
+return{gl,prog,uMVP:gl.getUniformLocation(prog,'uMVP'),aPos:gl.getAttribLocation(prog,'aPos'),aColor:gl.getAttribLocation(prog,'aColor')};
+}
+
+// 生成点云颜色
+function generateColors(count,format){
+const colors=new Float32Array(count*3);
+const base=format==='ply'?{r:0.99,g:0.80,b:0.43}:format==='spz'?{r:0.42,g:0.36,b:0.91}:{r:0,g:0.72,b:0.58};
+for(let i=0;i<count;i++){
+colors[i*3]=base.r+(Math.random()-0.5)*0.2;
+colors[i*3+1]=base.g+(Math.random()-0.5)*0.2;
+colors[i*3+2]=base.b+(Math.random()-0.5)*0.2;
+}
+return colors;
+}
+
+// 主程序
+(async()=>{
+const params=new URLSearchParams(location.search);
+const url=params.get('url');
+const host=params.get('host')||'';
+const type=(params.get('type')||'ply').toLowerCase();
+const fullUrl=url.startsWith('http')?url:host+url;
+
+const loading=document.getElementById('loading');
+const loadingText=document.getElementById('loading-text');
+const canvas=document.getElementById('c');
+
+// 设置 canvas 尺寸
+canvas.width=window.innerWidth*(window.devicePixelRatio||1);
+canvas.height=window.innerHeight*(window.devicePixelRatio||1);
+
+const {gl,prog,uMVP,aPos,aColor}=initGL(canvas);
+if(!gl){loadingText.textContent='WebGL 不支持';return}
+
+let vertices=null;
+let rotY=0,rotX=0,autoRotate=true;
+let lastX=0,lastY=0,dragging=false;
+
+// 触控事件
+canvas.addEventListener('touchstart',e=>{
+autoRotate=false;dragging=true;
+lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;
+});
+canvas.addEventListener('touchmove',e=>{
+if(!dragging)return;
+rotY+=(e.touches[0].clientX-lastX)*0.01;
+rotX+=(e.touches[0].clientY-lastY)*0.01;
+lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;
+});
+canvas.addEventListener('touchend',()=>{dragging=false;autoRotate=true;});
+
+// 加载模型
+try{
+if(type==='ply'&&url){
+loadingText.textContent='下载 PLY 文件...';
+const data=await loadPLY(fullUrl,(r,t)=>{
+loadingText.textContent=`下载中 ${(r/1048576).toFixed(1)}MB${t?('/'+t/1048576).toFixed(1)+'MB':''}`;
+});
+
+if(!data||!data.vertices){throw new Error('解析失败')}
+vertices=data.vertices;
+loadingText.textContent=`加载 ${(vertices.length/3).toLocaleString()} 顶点...`;
+}else{
+// 生成测试几何体
+const t=(1+Math.sqrt(5))/2;
+const v=[[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]];
+const f=[[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],[3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]];
+const arr=[];
+f.forEach(face=>{
+face.forEach(idx=>{
+const len=Math.sqrt(v[idx][0]**2+v[idx][1]**2+v[idx][2]**2);
+arr.push(v[idx][0]/len,v[idx][1]/len,v[idx][2]/len);
+});
+});
+vertices=new Float32Array(arr);
+loadingText.textContent='预览模式';
+}
+
+const count=vertices.length/3;
+const colors=generateColors(count,type);
+
+// 创建 buffer
+const posBuf=gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER,posBuf);
+gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);
+gl.enableVertexAttribArray(aPos);
+gl.vertexAttribPointer(aPos,3,gl.FLOAT,false,0,0);
+
+const colBuf=gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER,colBuf);
+gl.bufferData(gl.ARRAY_BUFFER,colors,gl.STATIC_DRAW);
+gl.enableVertexAttribArray(aColor);
+gl.vertexAttribPointer(aColor,3,gl.FLOAT,false,0,0);
+
+// 隐藏 loading
+setTimeout(()=>loading.classList.add('hide'),500);
+
+// 渲染循环
+const proj=new THREE.Matrix4().makePerspective(Math.PI/4,canvas.width/canvas.height,0.1,100);
+const view=new THREE.Matrix4().makeTranslation(0,0,-4);
+
+function render(){
+requestAnimationFrame(render);
+if(autoRotate)rotY+=0.005;
+
+const model=new THREE.Matrix4().makeRotationY(rotY).multiply(new THREE.Matrix4().makeRotationX(rotX));
+const mvp=new THREE.Matrix4().multiplyMatrices(proj,view).multiply(model);
+
+gl.viewport(0,0,canvas.width,canvas.height);
+gl.clearColor(0.04,0.04,0.1,1);
+gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+gl.enable(gl.DEPTH_TEST);
+gl.uniformMatrix4fv(uMVP,false,new Float32Array(mvp.elements));
+gl.drawArrays(gl.TRIANGLES,0,count);
+}
+render();
+
+}catch(err){
+console.error(err);
+loadingText.textContent='加载失败: '+(err.message||'未知错误');
+}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "canvasBg": "radial-gradient(circle at 50% 0%, #0e3a6b 0%, #061a36 70%)",
+  "panelBg": "rgba(11, 40, 78, 0.55)",
+  "panelBorder": "1px solid rgba(64, 158, 255, 0.35)",
+  "titleColor": "#8fd3ff",
+  "textColor": "#d6ecff",
+  "subTextColor": "rgba(214, 236, 255, 0.6)",
+  "accent": "#36cfc9",
+  "numberColor": "#ffd666",
+  "fontFamily": "'Microsoft YaHei', 'PingFang SC', sans-serif"
+}

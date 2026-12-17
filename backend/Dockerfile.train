@@ -1,0 +1,64 @@
+# Web3D Backend - 训练版镜像（在 CPU 训练镜像基础上叠加后端运行环境）
+#
+# 用途：当客户需要「本地模型训练/续训(CPU)」时，用本 Dockerfile 打包后端，
+#       使 opensplat 与后端同容器（沿用现有 subprocess 调用方式，无需改业务代码）。
+#
+# 关键约束（曾踩坑）：web3d-opensplat:cpu 底座实际为
+#       Ubuntu 22.04 / glibc 2.35 / python 3.10
+# 早期版本用 python:3.12-slim 作为 builder 并把依赖按 3.12 构建，结果：
+#   1) 运行时只有 python3.10 解释器，uvicorn 的 #!/usr/local/bin/python3.12
+#      shebang 找不到解释器 -> 容器无法启动；
+#   2) 即便塞入 3.12 解释器，其依赖 glibc 2.38 > 底座 2.35，动态链接失败。
+# 因此这里直接在底座上用 venv 安装依赖（同 python / 同 glibc），最稳妥。
+#
+# 前提：离线交付包 images/ 中已包含 web3d-opensplat:cpu 镜像 tar。
+# 用法：docker build -t web3d-backend:offline -f Dockerfile.train .
+
+FROM web3d-opensplat:cpu
+
+WORKDIR /app
+
+# 安装运行/构建所需系统包（curl 供健康检查；venv/dev/gcc 供编译 wheels）
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    python3-venv \
+    python3-dev \
+    gcc \
+    && rm -rf /var/lib/apt/lists/* || true
+
+# 在独立 venv 中安装后端依赖（避开 Ubuntu PEP668 外部管控，且与环境解耦）
+COPY requirements.txt /tmp/requirements.txt
+RUN python3 -m venv /opt/venv \
+    && /opt/venv/bin/pip install --no-cache-dir \
+        -i https://pypi.tuna.tsinghua.edu.cn/simple \
+        -r /tmp/requirements.txt \
+    && /opt/venv/bin/pip install --no-cache-dir \
+        -i https://pypi.tuna.tsinghua.edu.cn/simple \
+        asyncpg aiosqlite
+
+# 创建非root用户
+RUN (addgroup --system appgroup && adduser --system --ingroup appgroup appuser) 2>/dev/null || true
+
+COPY app/ ./app/
+COPY static/ ./static/
+
+RUN mkdir -p /app/uploads /app/cache /app/previews
+
+# 说明：本服务需向挂载卷 /app/models、/app/uploads、/app/logs 写入
+# （如 supersplat_service 在导入期即 mkdir /app/models/supersplat）。
+# 客户环境为 Windows Docker Desktop，绑定挂载卷的 UID 映射不稳定，非 root 用户
+# 常因权限不足启动失败（PermissionError: /models）。为最大化“开箱即用”可靠性，
+# 后端容器以 root 运行（单客户内网 appliance，安全边界由宿主机/网络策略保证）。
+# 如确需降权，可改为用 ENTRYPOINT 脚本在运行时 chown 挂载卷后再 su appuser。
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=10s --retries=3 \
+  CMD curl -f http://localhost:8000/health || exit 1
+
+# 关键：web3d-opensplat:cpu 底座自带 ENTRYPOINT=["/code/build/opensplat"]。
+# 若只用 CMD，Docker 会把 CMD 当作参数追加到底座 ENTRYPOINT 之后，
+# 导致容器实际执行 `/code/build/opensplat uvicorn app.main:app ...`（跑 opensplat 而非后端），
+# 后端永不监听 8000，健康检查失败 -> 容器 unhealthy。
+# 因此必须显式覆盖 ENTRYPOINT 为 venv 内的 uvicorn（python3.10 / 同底座 glibc 2.35）。
+ENTRYPOINT ["/opt/venv/bin/uvicorn"]
+CMD ["app.main:app", "--host", "0.0.0.0", "--port", "8000"]

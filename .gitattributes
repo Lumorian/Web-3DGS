@@ -1,0 +1,6 @@
+# 统一换行策略：仓库内一律 LF 存储；跨平台脚本按平台要求强制行尾
+#（Windows 批处理/CMD 必须 CRLF，shell 脚本必须 LF，否则异常）
+* text=auto
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sh text eol=lf

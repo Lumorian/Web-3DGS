@@ -1,0 +1,23 @@
+{
+  "appId": "com.web3d.viewer",
+  "appName": "Web3D Viewer",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "http",
+    "iosScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1500,
+      "backgroundColor": "#060614",
+      "showSpinner": false
+    }
+  },
+  "android": {
+    "webContentsDebuggingEnabled": true
+  },
+  "ios": {
+    "contentInset": "always",
+    "preferredContentMode": "mobile"
+  }
+}

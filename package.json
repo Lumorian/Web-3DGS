@@ -1,0 +1,41 @@
+{
+  "name": "web3d-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "基于 **React + Spark.js (Three.js-based 3DGS)** 的3D Gaussian Splatting技术官网，实现真实3DGS模型流畅渲染和手机拍照建模功能。前端依赖采用 npm workspaces 分层 Monorepo 管理（见 docs/04-开发文档/前端依赖Monorepo设计方案-v1.0.md）。",
+  "workspaces": [
+    "src/web-frontend",
+    "mobile-apps/capacitor-app"
+  ],
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "npm run dev -w src/web-frontend",
+    "build": "npm run build -w src/web-frontend",
+    "test": "npm run test -w src/web-frontend"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://gitee.com/kk357924266/web3D.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "canvas": "^3.2.3",
+    "pngjs": "^7.0.0",
+    "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "playwright": "^1.62.1",
+    "vite": "^8.0.4"
+  },
+  "overrides": {
+    "@types/three": "0.185.4",
+    "threepipe": {
+      "@types/three": "npm:@types/three@0.185.4"
+    }
+  }
+}

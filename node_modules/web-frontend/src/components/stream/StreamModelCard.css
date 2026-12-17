@@ -1,0 +1,182 @@
+/* 流式模型卡片通用样式 */
+
+.stream-model-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--bg-primary, #0a0a0f);
+}
+
+.stream-model-card__iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  z-index: 1;
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+
+/* 海报层 */
+.stream-model-card__poster {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-primary, #0a0a0f);
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.stream-model-card__poster--visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ready / loaded 状态：海报淡出 */
+.stream-model-card.loaded .stream-model-card__poster,
+.stream-model-card__poster--hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* settling 状态强制保持海报可见，避免镜头跳变 */
+.stream-model-card.settling .stream-model-card__poster {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.stream-model-card__thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+  transition: opacity 0.3s ease;
+}
+
+.stream-model-card:hover .stream-model-card__thumb {
+  opacity: 0.95;
+}
+
+/* 元信息角标 */
+.stream-model-card__meta {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  font-size: 12px;
+  color: #fff;
+  z-index: 4;
+}
+
+.stream-model-card__icon {
+  font-size: 14px;
+}
+
+.stream-model-card__label {
+  font-weight: 500;
+}
+
+/* 状态提示 */
+.stream-model-card__status {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #e2e8f0;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 4;
+}
+
+/* 加载动画 */
+.stream-model-card__spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(59, 130, 246, 0.2);
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: stream-card-spin 1s linear infinite;
+  z-index: 4;
+}
+
+@keyframes stream-card-spin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* 错误提示：已渲染出模型时不阻挡交互 */
+.stream-model-card__error {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: rgba(220, 38, 38, 0.85);
+  color: #fff;
+  font-size: 13px;
+  z-index: 4;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+.stream-model-card__error:hover {
+  background: rgba(220, 38, 38, 0.95);
+}
+
+/* 如果已经出过首帧，错误海报层不再吞鼠标事件，让用户还能拖动模型 */
+.stream-model-card.error.has-first-frame .stream-model-card__poster,
+.stream-model-card.error.loaded .stream-model-card__poster {
+  pointer-events: none;
+}
+
+.stream-model-card.error.has-first-frame .stream-model-card__error,
+.stream-model-card.error.loaded .stream-model-card__error {
+  pointer-events: auto;
+}
+
+/* 轻覆盖层，settling 期间遮挡 iframe */
+.stream-model-card__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: transparent;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+.stream-model-card__overlay--hidden {
+  opacity: 0;
+}
+
+.stream-model-card--readonly .stream-model-card__iframe {
+  pointer-events: none;
+}
+
+.stream-model-card--error .stream-model-card__thumb {
+  filter: grayscale(0.6);
+}

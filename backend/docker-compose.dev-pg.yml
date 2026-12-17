@@ -1,0 +1,36 @@
+# ============================================================================
+# 开发机本地 PostgreSQL（仅 PG，不含其它服务）
+# ----------------------------------------------------------------------------
+# 用途：开发机打开 Docker 后，一键起一个本地 PostgreSQL，用于：
+#   1. 开发时直接连 PG 调试（把 backend/.env 的 DATABASE_URL 改为下方地址）
+#   2. 在后台「表结构字典 → 数据迁移」抽屉里，把开发机 SQLite 全量同步到本地 PG
+#   3. 验证客户环境的数据迁移链路
+#
+# 使用：
+#   cd backend
+#   docker compose -f docker-compose.dev-pg.yml up -d
+#   连接：postgresql://web3d_user:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@localhost:25432/web3d
+# 停止：docker compose -f docker-compose.dev-pg.yml down
+# 清数据：... down -v
+# ============================================================================
+services:
+  web3d-postgres-dev:
+    image: postgres:16-alpine
+    container_name: web3d-postgres-dev
+    restart: "no"
+    environment:
+      POSTGRES_USER: web3d_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_DB: web3d
+    ports:
+      - "25432:5432"
+    volumes:
+      - web3d_dev_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U web3d_user -d web3d"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  web3d_dev_pg_data:
